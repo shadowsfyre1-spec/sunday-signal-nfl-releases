@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "started_utc": "2026-12-14T21:04:17.122Z",
+  "origin": "https://sunday-signal-synthetic-transport.shadowsfyre1.chatgpt.site",
+  "reader_revision": "a08878928e2f58ddb0b61c3aa77200beabd61417",
+  "event_commit": "3c03af8f19f6ebc006baddaa67695812e89c405a",
+  "payload_commit": "4140b98950ed16a6cf7cbdcb00bea04295e55429",
+  "namespace": "synthetic/transport-rehearsal/unattended-20261214T205532Z",
+  "storage_prefix": "transport-test/public-origin-20261214T205532Z/",
+  "checks": [
+    {
+      "name": "fresh-prefix",
+      "pass": true,
+      "http": 200,
+      "sequence": 0
+    },
+    {
+      "name": "bad-signature",
+      "pass": true,
+      "http": 409,
+      "pointer_unchanged": true,
+      "reason": "Invalid signature"
+    },
+    {
+      "name": "interrupt",
+      "pass": true,
+      "http": 409,
+      "pointer_unchanged": true,
+      "reason": "test interruption"
+    },
+    {
+      "name": "concurrent-promotion",
+      "pass": true,
+      "http": [
+        200,
+        409
+      ]
+    },
+    {
+      "name": "replay-1",
+      "pass": true,
+      "http": 409,
+      "reason": "Out-of-order release"
+    },
+    {
+      "name": "duplicate-2",
+      "pass": true,
+      "http": 409,
+      "reason": "Out-of-order release"
+    },
+    {
+      "name": "duplicate-3",
+      "pass": true,
+      "http": 409,
+      "reason": "Out-of-order release"
+    },
+    {
+      "name": "historical-objects",
+      "pass": true,
+      "count": 8
+    },
+    {
+      "name": "a-to-b-to-a",
+      "pass": true,
+      "final_sequence": 3,
+      "final_head": "dd0cf4492168b2f57bbca2f33c9fe822d15e813b6f9684233efbe1bd5659955c"
+    },
+    {
+      "name": "http-byte-bounds-no-redirects",
+      "pass": true,
+      "exact_objects": 8,
+      "max_bytes": 9015090
+    }
+  ],
+  "readbacks": [
+    {
+      "synthetic": true,
+      "seq": 1,
+      "head": "dd0cf4492168b2f57bbca2f33c9fe822d15e813b6f9684233efbe1bd5659955c",
+      "event": "801901b9affc5cae7dc60ec7acb845ab8bda2b222de9c7008715d66ad2802bdf",
+      "observed_utc": "2026-12-14T21:04:32.916Z",
+      "object_sha256": {
+        "data.json": "61426e9b4ebc36e06db6be534cb64fb7249c5b1a4186a86b2a7bf0c648d81fad",
+        "schedule.json": "5f06fc721e442c38bcdb44989850efec2868c44646f6e8fc41caa9b2c5898afd",
+        "stats.json": "402b724c53a4ae82576d3fb03974db288a1ba64e04023ef08486b9490519f5ea",
+        "player-research.json": "8aac0348fa465df9c8d983ba6fd4259c7d2d8dd4c4cbdddfb0fddfe4efa4a44a"
+      },
+      "event_commit": "3c03af8f19f6ebc006baddaa67695812e89c405a",
+      "payload_commit": "4140b98950ed16a6cf7cbdcb00bea04295e55429",
+      "namespace": "synthetic/transport-rehearsal/unattended-20261214T205532Z"
+    },
+    {
+      "synthetic": true,
+      "seq": 2,
+      "head": "a927f9f50ca6e06aacf70a6e77eb60b946f8d541549d08054d2379927d6362c1",
+      "event": "1c4bc6206325390c6b4c4d43cf92dd3af011dcd7ae9bc9cf97c9168cb3b9bd63",
+      "observed_utc": "2026-12-14T21:04:38.574Z",
+      "object_sha256": {
+        "data.json": "1dc2e61eccb32c7127398680c2db3290c65f2b23cca99364eb63811f29c04884",
+        "schedule.json": "50b5462dba46184ef5b57401b0e5d50bf70c67ee0923aaa0ce45f24048b58e1b",
+        "stats.json": "ed1f579803f717ed9b94a47115a6095cb83de640ddcd86e713551a754669cbaf",
+        "player-research.json": "55798ac4a71b9c7cccc1ea5344fd74b858330990bbe850e6654ba265beda264d"
+      },
+      "event_commit": "3c03af8f19f6ebc006baddaa67695812e89c405a",
+      "payload_commit": "4140b98950ed16a6cf7cbdcb00bea04295e55429",
+      "namespace": "synthetic/transport-rehearsal/unattended-20261214T205532Z"
+    },
+    {
+      "synthetic": true,
+      "seq": 3,
+      "head": "dd0cf4492168b2f57bbca2f33c9fe822d15e813b6f9684233efbe1bd5659955c",
+      "event": "519d045f0dcd7b49da0921656cec5613b15a0f54504db3792268ace105f4c0de",
+      "observed_utc": "2026-12-14T21:04:51.889Z",
+      "object_sha256": {
+        "data.json": "61426e9b4ebc36e06db6be534cb64fb7249c5b1a4186a86b2a7bf0c648d81fad",
+        "schedule.json": "5f06fc721e442c38bcdb44989850efec2868c44646f6e8fc41caa9b2c5898afd",
+        "stats.json": "402b724c53a4ae82576d3fb03974db288a1ba64e04023ef08486b9490519f5ea",
+        "player-research.json": "8aac0348fa465df9c8d983ba6fd4259c7d2d8dd4c4cbdddfb0fddfe4efa4a44a"
+      },
+      "event_commit": "3c03af8f19f6ebc006baddaa67695812e89c405a",
+      "payload_commit": "4140b98950ed16a6cf7cbdcb00bea04295e55429",
+      "namespace": "synthetic/transport-rehearsal/unattended-20261214T205532Z"
+    }
+  ],
+  "historical_objects": {
+    "1dc2e61eccb32c7127398680c2db3290c65f2b23cca99364eb63811f29c04884": {
+      "bytes": 818,
+      "sha256": "1dc2e61eccb32c7127398680c2db3290c65f2b23cca99364eb63811f29c04884",
+      "http": 200
+    },
+    "402b724c53a4ae82576d3fb03974db288a1ba64e04023ef08486b9490519f5ea": {
+      "bytes": 9015090,
+      "sha256": "402b724c53a4ae82576d3fb03974db288a1ba64e04023ef08486b9490519f5ea",
+      "http": 200
+    },
+    "50b5462dba46184ef5b57401b0e5d50bf70c67ee0923aaa0ce45f24048b58e1b": {
+      "bytes": 156407,
+      "sha256": "50b5462dba46184ef5b57401b0e5d50bf70c67ee0923aaa0ce45f24048b58e1b",
+      "http": 200
+    },
+    "55798ac4a71b9c7cccc1ea5344fd74b858330990bbe850e6654ba265beda264d": {
+      "bytes": 1152553,
+      "sha256": "55798ac4a71b9c7cccc1ea5344fd74b858330990bbe850e6654ba265beda264d",
+      "http": 200
+    },
+    "5f06fc721e442c38bcdb44989850efec2868c44646f6e8fc41caa9b2c5898afd": {
+      "bytes": 156407,
+      "sha256": "5f06fc721e442c38bcdb44989850efec2868c44646f6e8fc41caa9b2c5898afd",
+      "http": 200
+    },
+    "61426e9b4ebc36e06db6be534cb64fb7249c5b1a4186a86b2a7bf0c648d81fad": {
+      "bytes": 818,
+      "sha256": "61426e9b4ebc36e06db6be534cb64fb7249c5b1a4186a86b2a7bf0c648d81fad",
+      "http": 200
+    },
+    "8aac0348fa465df9c8d983ba6fd4259c7d2d8dd4c4cbdddfb0fddfe4efa4a44a": {
+      "bytes": 1152553,
+      "sha256": "8aac0348fa465df9c8d983ba6fd4259c7d2d8dd4c4cbdddfb0fddfe4efa4a44a",
+      "http": 200
+    },
+    "ed1f579803f717ed9b94a47115a6095cb83de640ddcd86e713551a754669cbaf": {
+      "bytes": 9015090,
+      "sha256": "ed1f579803f717ed9b94a47115a6095cb83de640ddcd86e713551a754669cbaf",
+      "http": 200
+    }
+  },
+  "finished_utc": "2026-12-14T21:04:58.093Z",
+  "result": "PASS",
+  "task_started_utc": "2026-12-14T20:55:32.000Z",
+  "independently_read_utc": "2026-12-14T21:05:55.255Z",
+  "deployment": {
+    "id": "appgdep_6b2059622904819190e5f66dc09a9efd",
+    "version_id": "appgprj_6b2035213d0881918449e2ea7d8c0fbc~appgver_2d223de8124881918a89627b52a92d34",
+    "reader_revision": "a08878928e2f58ddb0b61c3aa77200beabd61417",
+    "owner_private": true
+  },
+  "controls": {
+    "prior_objects_preserved": true,
+    "old_blob_paths_changed": 0,
+    "real_nfl_cycles": 0,
+    "production_accessed": false,
+    "paid_services_invoked": false,
+    "cost_usd": 0,
+    "schedule_created_or_changed": false,
+    "repository_workflow_created_or_changed": false,
+    "site_access_changed": false,
+    "signing_private_key_persisted": false
+  }
+}
